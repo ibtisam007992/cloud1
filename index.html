@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درس مقدمة في الحوسبة السحابية | أ. ابتسام الرواس</title>
+    <style>
+        :root {
+            --primary-color: #8D6E63; /* بني فاتح / خشبي */
+            --secondary-color: #D7CCC8;
+            --accent-color: #5D4037;
+            --background: #FDFBF7;
+            --text-color: #3E2723;
+            --success: #4CAF50;
+            --error: #F44336;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-right: 6px solid var(--primary-color);
+        }
+        h2 { color: var(--accent-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 10px; }
+        h3 { color: var(--primary-color); }
+        .formative-q {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .formative-q button { margin-top: 10px; }
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        button:hover { background-color: var(--primary-color); }
+        video { width: 100%; border-radius: 10px; margin-top: 15px; }
+        
+        /* Interactive Lab 1 */
+        .lab-area { text-align: center; padding: 20px; background: #f9f6f0; border-radius: 8px; }
+        .lab-icons { display: flex; justify-content: space-around; font-size: 50px; margin-bottom: 20px; align-items: center; }
+        #file-obj { transition: transform 1.5s ease; }
+        
+        /* Quiz Styling */
+        .quiz-item { margin-bottom: 20px; padding: 15px; border: 1px solid #eee; border-radius: 8px; }
+        .quiz-item label { display: block; margin: 8px 0; padding: 10px; background: #fafafa; border-radius: 5px; cursor: pointer; }
+        .quiz-item label:hover { background: #f0f0f0; }
+        .correct { background-color: #d4edda !important; border: 1px solid var(--success); }
+        .wrong { background-color: #f8d7da !important; border: 1px solid var(--error); }
+        .feedback { font-weight: bold; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>مقدمة في الحوسبة السحابية</h1>
+    <p>إعداد المعلمة: ابتسام الرواس | مدرسة خولة بنت حكيم | الصف التاسع</p>
+</header>
+
+<div class="container">
+
+    <div class="section" id="intro">
+        <h2>1. التمهيد والفيديو الاستكشافي</h2>
+        <p>طالباتي المبدعات، لنشاهد معاً هذا المقطع المرئي الذي يوضح لنا كيف تطورت التقنية لتصل بنا إلى ما يسمى بـ "الحوسبة السحابية"، ولماذا شبهها الفيديو بشراء الحليب بدلاً من شراء بقرة كاملة!</p>
+        <video controls>
+            <source src="فيديو-نشأة الحوسبة السحابية.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+        
+        <h3>ما هي الحوسبة السحابية؟</h3>
+        <p>الحوسبة السحابية عبارة عن تقنية تهدف إلى توفير مجموعة من الخدمات عبر شبكة الإنترنت، وتشمل هذه الخدمات تقديم الموارد الحاسوبية (البرمجيات والعتاد)، وتوفير مساحات لتخزين الملفات، وعمل النسخ الاحتياطية.</p>
+        <p>كما تهدف إلى تقليل تكلفة شراء الموارد الحاسوبية وتوفير مستوى من الأمان والخصوصية.</p>
+
+        <div class="formative-q">
+            سؤال تكويني: أين يتم تخزين ملفاتك في الحوسبة السحابية؟
+            <br>
+            <button onclick="alert('الإجابة: يتم تخزينها في خوادم ضخمة عبر شبكة الإنترنت بدلاً من القرص الصلب في جهازك.')">إظهار الإجابة</button>
+        </div>
+    </div>
+
+    <div class="section" id="lab1">
+        <h2>2. مختبر تفاعلي: آلية عمل الحوسبة السحابية</h2>
+        <p>اضغطي على الزر أدناه لملاحظة كيف تنتقل بياناتك من حاسوبك الشخصي إلى الخوادم السحابية.</p>
+        <div class="lab-area">
+            <div class="lab-icons">
+                <div>💻<br><small>جهازك</small></div>
+                <div id="file-obj">📄</div>
+                <div>☁️<br><small>الخوادم السحابية</small></div>
+            </div>
+            <button onclick="runLab1()">رفع الملف للسحابة</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>3. حل نشاط 1: نشأة الحوسبة السحابية</h2>
+        <ol>
+            <li><strong>كيف ظهرت فكرة الحوسبة السحابية؟</strong><br> 
+            وفقاً للفيديو، ظهرت الفكرة قبل أكثر من 60 سنة فيما يعرف بالحواسيب المركزية الكبرى (Mainframes) التي كانت ترتبط بشاشة ولوحة مفاتيح. اختفت الفكرة مع ظهور الحواسيب الشخصية المستقلة، ثم عادت للظهور بقوة مع تسارع شبكة الإنترنت.</li>
+            
+            <li><strong>لماذا نستخدم الحوسبة السحابية؟</strong><br>
+            للتوفير الاقتصادي للموارد؛ فبدلاً من شراء أجهزة تخزين ومعالجات قوية ومكلفة نستخدمها لأوقات قليلة، نعتمد على السحابة لاستغلال الموارد بشكل أكبر وتقليل التكاليف المادية والجهد.</li>
+            
+            <li><strong>ما متطلبات الوصول للحوسبة السحابية؟</strong><br>
+            كمبيوتر بسيط، اتصال عالي السرعة بالإنترنت، شاشة، وأدوات إدخال مثل لوحة المفاتيح والفأرة.</li>
+            
+            <li><strong>ناقش مع زملائك مخاطر الحوسبة السحابية:</strong><br>
+            من المخاطر المحتملة (كما ورد في المقطع المرئي): إفلاس مشغل السحابة، أو انهيار السحابة بسبب مشكلة تقنية أو اختراق، مما يؤدي إلى ضياع الملفات أو تسرب معلومات حساسة (مثل معلومات المستشفيات، البنوك، وأجهزة الدولة).</li>
+            
+            <li><strong>هل ترى أن الحوسبة السحابية قد تغنينا عن استخدام وسائط التخزين الأخرى؟ ولماذا؟</strong><br>
+            نعم، لأنها تتيح حتى للأجهزة البسيطة (مثل الهواتف) تخزين كميات هائلة من الصور والفيديوهات وإجراء معالجات معقدة، مما يجعلها فكرة ثورية وعملية تغنينا تدريجياً عن شراء وسائط التخزين المستقلة.</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>4. مزايا الحوسبة السحابية</h2>
+        <ul>
+            <li><strong>سرعة معالجة البيانات:</strong> تمكن أي كمبيوتر من تنفيذ مهام بسرعة هائلة اعتماداً على سرعة الإنترنت.</li>
+            <li><strong>خفض التكلفة المادية:</strong> تقلل نفقات شراء وصيانة الأجهزة والخوادم.</li>
+            <li><strong>تأمين وحماية المعلومات:</strong> تنشئ نسخاً احتياطية وتوفر صيانة دورية.</li>
+            <li><strong>تبادل المعلومات ونشرها:</strong> مشاركة البيانات بشكل فوري ومرن.</li>
+            <li><strong>التطوير والتحديث المستمر:</strong> تحديث البرامج تلقائياً، وغالباً مجاناً.</li>
+            <li><strong>سهولة الوصول إلى البيانات:</strong> من أي جهاز وفي أي وقت ومن أي مكان.</li>
+        </ul>
+        <div class="formative-q">
+            سؤال تكويني: هل توفر الحوسبة السحابية نسخاً احتياطية لبيانات مدرستنا لحمايتها؟
+            <br>
+            <button onclick="alert('نعم، من أهم مزاياها تأمين وحماية المعلومات عبر عمل النسخ الاحتياطية.')">إظهار الإجابة</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>5. مكونات الحوسبة السحابية ومزودو الخدمة</h2>
+        <p>تحتاجين إلى أربعة عناصر أساسية للوصول للخدمات السحابية:</p>
+        <ol>
+            <li><strong>المستخدم (User):</strong> المستفيد عبر أجهزته الشخصية.</li>
+            <li><strong>البنية التحتية (Infrastructure):</strong> الأنظمة والعتاد والخوادم.</li>
+            <li><strong>التطبيقات (Applications):</strong> البرمجيات مثل معالجة النصوص.</li>
+            <li><strong>مزود الخدمة (Service Provider):</strong> الجهة التي توفر الخدمة عبر خوادم عملاقة.</li>
+        </ol>
+        <h3>أمثلة على الشركات المزودة:</h3>
+        <p>شركة أمازون (Amazon)، شركة مايكروسوفت (Microsoft Azure)، وشركة جوجل (Google Apps).</p>
+        <div class="formative-q">
+            سؤال تكويني: من هو المكون الذي يمثل (المستفيد) في هذه العملية؟
+            <br>
+            <button onclick="alert('المستخدم (User) هو المستفيد من هذه الخدمات.')">إظهار الإجابة</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>6. نماذج الحوسبة السحابية</h2>
+        <p><strong>أولاً: نماذج خدمات السحابة:</strong></p>
+        <ul>
+            <li>خدمة البنية التحتية (IaaS).</li>
+            <li>خدمة المنصات (PaaS).</li>
+            <li>خدمة البرمجيات (SaaS).</li>
+        </ul>
+        <p><strong>ثانياً: نماذج نشر السحابة:</strong></p>
+        <ul>
+            <li>السحابة العامة (Public Cloud).</li>
+            <li>السحابة الخاصة (Private Cloud).</li>
+            <li>السحابة الهجينة (Hybrid Cloud).</li>
+        </ul>
+        
+        <p style="background: var(--secondary-color); padding: 10px; border-radius: 5px;"><strong>نشاط بحثي (واقع سلطنة عمان):</strong> بناءً على النماذج السابقة، ابحثي في المنزل عن شركة اتصالات أو تقنية عمانية تقدم "خدمة البنية التحتية IaaS" للشركات المحلية.</p>
+
+        <h3>مختبر تفاعلي: طابقي نموذج النشر!</h3>
+        <div class="lab-area">
+            <p>لدينا نظام درجات خاص وسري لمدارس وزارة التربية، لا يجب أن يصل إليه أحد من الخارج. ما هي السحابة المناسبة؟</p>
+            <select id="cloud-model-select" style="padding: 10px; font-size: 16px;">
+                <option value="none">اختاري...</option>
+                <option value="public">السحابة العامة (Public)</option>
+                <option value="private">السحابة الخاصة (Private)</option>
+                <option value="hybrid">السحابة الهجينة (Hybrid)</option>
+            </select>
+            <button onclick="checkLab2()">تحقق من الإجابة</button>
+            <p id="lab2-feedback" style="font-weight: bold; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>7. حل نشاط 2: أنواع الحوسبة السحابية</h2>
+        <p>باختيارنا لنموذج <strong>(السحابة العامة Public Cloud / وخدمات البرمجيات SaaS)</strong> من المخطط، نجد الآتي:</p>
+        <ol>
+            <li><strong>مواصفاتها واستخداماتها:</strong> تعتمد على توفير البرمجيات (مثل برامج معالجة النصوص والعروض التقديمية) للمستفيدين عبر الإنترنت، ويكون نطاق الوصول إليها متاحاً وعاماً للمستخدمين.</li>
+            <li><strong>الصلاحيات المتاحة للمستفيد:</strong> تختلف الصلاحيات حسب الخدمة التي توفرها الشركة المزودة للمستخدم، وتكون بمستويات أمن وإدارة تناسب الاستخدام العام.</li>
+            <li><strong>أمثلة عليها:</strong> من الأمثلة المتوفرة في المرفقات لشركات تقدم هذه الخدمات: خدمة (Google Apps) من جوجل، وخدمة (Windows Azure) من مايكروسوفت.</li>
+            <li><strong>أي من نماذج الحوسبة السحابية أعلاه يتم استخدامه على النطاق الشخصي أو على نطاق مدرستك؟</strong><br>
+            - على النطاق الشخصي (الاستخدام اليومي للطالبة): نستخدم <strong>السحابة العامة (Public Cloud)</strong>.<br>
+            - على نطاق المدرسة (لأنظمة الوزارة والبيانات الحساسة): يتم استخدام <strong>السحابة الخاصة (Private Cloud)</strong> لما توفره من مستويات أعلى من الأمن والإدارة المخصصة.</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>8. التقييم الختامي (20 سؤال)</h2>
+        <p>أجيبي على الأسئلة التالية ثم اضغطي على زر التصحيح لمعرفة نتيجتك والأخطاء إن وجدت.</p>
+        <form id="quizForm">
+            <div id="quiz-container"></div>
+            <button type="button" onclick="gradeQuiz()" style="width: 100%; font-size: 18px; padding: 15px;">تصحيح التقييم</button>
+        </form>
+        <h3 id="final-score" style="text-align: center; margin-top: 20px;"></h3>
+    </div>
+
+</div>
+
+<script>
+    // Lab 1 Animation
+    function runLab1() {
+        const file = document.getElementById('file-obj');
+        file.style.transform = 'translateX(-150px) translateY(-20px) scale(0.5)';
+        setTimeout(() => {
+            alert('تم نقل الملف وحفظه بنجاح في السحابة!');
+            file.style.transform = 'translateX(0) scale(1)';
+        }, 1500);
+    }
+
+    // Lab 2 Check
+    function checkLab2() {
+        const sel = document.getElementById('cloud-model-select').value;
+        const feedback = document.getElementById('lab2-feedback');
+        if(sel === 'private') {
+            feedback.style.color = 'green';
+            feedback.innerText = 'أحسنتِ! السحابة الخاصة هي الأنسب للمعلومات السرية والخاصة بمؤسسة واحدة.';
+        } else {
+            feedback.style.color = 'red';
+            feedback.innerText = 'إجابة غير صحيحة. تذكري أن النظام "سري وخاص بمؤسسة واحدة".';
+        }
+    }
+
+    // Quiz Data (Derived purely from PDF and Video)
+    const questions = [
+        { q: "1. تهدف الحوسبة السحابية إلى:", options: ["زيادة تكلفة الموارد", "توفير خدمات وموارد عبر الإنترنت", "الاستغناء عن الإنترنت"], ans: 1 },
+        { q: "2. من مزايا الحوسبة السحابية المذكورة:", options: ["خفض التكلفة المادية", "بطء معالجة البيانات", "صعوبة الوصول للملفات"], ans: 0 },
+        { q: "3. تعتمد سرعة إنجاز المهام في الحوسبة السحابية بشكل كبير على:", options: ["لون الحاسوب", "سرعة الإنترنت", "حجم الشاشة"], ans: 1 },
+        { q: "4. أين يتم تخزين الملفات بدلاً من القرص الصلب المحلي؟", options: ["في لوحة المفاتيح", "في خوادم عملاقة عبر الإنترنت", "في الطابعة"], ans: 1 },
+        { q: "5. المكون الذي يوفر الخدمة السحابية عبر خوادم عملاقة هو:", options: ["المستخدم", "مزود الخدمة", "التطبيقات"], ans: 1 },
+        { q: "6. أي مما يلي يعتبر من مكونات الحوسبة السحابية؟", options: ["البنية التحتية", "القرص المدمج", "الفأرة اللاسلكية"], ans: 0 },
+        { q: "7. من الأمثلة على الشركات المزودة للخدمات السحابية:", options: ["جوجل ومايكروسوفت وأمازون", "المدارس المحلية", "مصانع السيارات"], ans: 0 },
+        { q: "8. ماذا يعني اختصار (SaaS)؟", options: ["خدمة البرمجيات", "خدمة البنية التحتية", "السحابة الهجينة"], ans: 0 },
+        { q: "9. السحابة التي تدمج بين خصائص نوعين آخرين تسمى:", options: ["السحابة العامة", "السحابة الهجينة", "السحابة المعطلة"], ans: 1 },
+        { q: "10. ما هو المصطلح القديم الذي يشبه فكرة السحابة وظهر قبل أكثر من 60 عاماً؟", options: ["الهواتف الذكية", "الحواسيب المركزية (Mainframes)", "الساعات الذكية"], ans: 1 },
+        { q: "11. شبه مقطع الفيديو استخدام السحابة بدلاً من شراء خوادم بـ:", options: ["شراء حليب من البقالة بدلاً من شراء بقرة", "شراء سيارة بدلاً من طائرة", "لا شيء مما سبق"], ans: 0 },
+        { q: "12. هل تسهم السحابة في توفير الصيانة الدورية في حال حدوث خلل؟", options: ["نعم", "لا", "فقط في السحابة الهجينة"], ans: 0 },
+        { q: "13. أي نوع من السحابات متاح لعموم الناس والمستفيدين؟", options: ["السحابة العامة", "السحابة الخاصة", "البنية التحتية"], ans: 0 },
+        { q: "14. وفقاً للفيديو، من المخاطر المحتملة للحوسبة السحابية:", options: ["تسرب معلومات حساسة", "احتراق الشاشة", "زيادة سرعة الإنترنت"], ans: 0 },
+        { q: "15. المكون الذي يمثل (البرمجيات التي يستخدمها المستفيد) يسمى:", options: ["البنية التحتية", "التطبيقات", "المستخدم"], ans: 1 },
+        { q: "16. ماذا يعني اختصار (IaaS)؟", options: ["خدمة المنصات", "السحابة الخاصة", "خدمة البنية التحتية"], ans: 2 },
+        { q: "17. الحوسبة السحابية تجعل الوصول للبيانات ممكناً:", options: ["من حاسوب واحد فقط", "في أي وقت ومن أي مكان عبر الإنترنت", "في أوقات الدوام الرسمي فقط"], ans: 1 },
+        { q: "18. من متطلبات استخدام الحوسبة السحابية:", options: ["جهاز بسيط واتصال بالإنترنت", "شراء خوادم باهظة الثمن", "لا تتطلب أي جهاز"], ans: 0 },
+        { q: "19. ماذا يوفر نموذج (PaaS)؟", options: ["خدمة المنصات", "السحابة العامة", "المستخدم"], ans: 0 },
+        { q: "20. من مزايا السحابة (التطوير والتحديث المستمر)، وغالباً ما تكون هذه الخدمات:", options: ["مكلفة جداً", "مجانية", "تتطلب تغيير الجهاز"], ans: 1 }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    // Render Quiz
+    questions.forEach((qObj, index) => {
+        let optionsHtml = '';
+        qObj.options.forEach((opt, optIdx) => {
+            optionsHtml += `
+                <label id="lbl-q${index}-o${optIdx}">
+                    <input type="radio" name="q${index}" value="${optIdx}"> ${opt}
+                </label>
+            `;
+        });
+        quizContainer.innerHTML += `
+            <div class="quiz-item" id="q-block-${index}">
+                <p><strong>${qObj.q}</strong></p>
+                ${optionsHtml}
+                <div class="feedback" id="feedback-${index}"></div>
+            </div>
+        `;
+    });
+
+    // Grade Quiz
+    function gradeQuiz() {
+        let score = 0;
+        questions.forEach((qObj, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const feedbackElem = document.getElementById(`feedback-${index}`);
+            
+            // Reset styles
+            qObj.options.forEach((_, optIdx) => {
+                document.getElementById(`lbl-q${index}-o${optIdx}`).classList.remove('correct', 'wrong');
+            });
+
+            feedbackElem.style.display = 'block';
+
+            if (selected) {
+                const selectedVal = parseInt(selected.value);
+                if (selectedVal === qObj.ans) {
+                    score++;
+                    document.getElementById(`lbl-q${index}-o${selectedVal}`).classList.add('correct');
+                    feedbackElem.style.color = 'green';
+                    feedbackElem.innerText = 'إجابة صحيحة!';
+                } else {
+                    document.getElementById(`lbl-q${index}-o${selectedVal}`).classList.add('wrong');
+                    document.getElementById(`lbl-q${index}-o${qObj.ans}`).classList.add('correct');
+                    feedbackElem.style.color = 'red';
+                    feedbackElem.innerText = `إجابة خاطئة. الإجابة الصحيحة هي: ${qObj.options[qObj.ans]}`;
+                }
+            } else {
+                document.getElementById(`lbl-q${index}-o${qObj.ans}`).classList.add('correct');
+                feedbackElem.style.color = 'red';
+                feedbackElem.innerText = `لم تقومي بالإجابة! الإجابة الصحيحة هي: ${qObj.options[qObj.ans]}`;
+            }
+        });
+
+        const scoreText = document.getElementById('final-score');
+        scoreText.innerText = `نتيجتك: ${score} من 20`;
+        scoreText.style.color = score >= 10 ? 'green' : 'red';
+        
+        window.scrollTo({ top: document.getElementById('final-score').offsetTop, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
